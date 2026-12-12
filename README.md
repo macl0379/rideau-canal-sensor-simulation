@@ -1,4 +1,4 @@
-# Project Repository Links
+# Rideau Canal Device Simulator
 
 ## Student Information
 - **Name:** Your Full Name
