@@ -14,7 +14,7 @@
 For the purpose of the project, simulated data that would be sent from a sensor was implemented to test the functionality of the system. Data is sent in three objects every 10 seconds. Each object includes the following data:
 
 - `location`
-- `deviceID`
+- `deviceId`
 - `timestamp`
 - `iceThickness`
 - `surfaceTemperature`
@@ -27,7 +27,7 @@ To create these packages, Python was used. The list of devices is included, whic
 
 ### How the Connection is Made
 
-This object is sent in an expected format through the use of Azure IoT SDK with the use of Python libraries `azure-iot-device` and `python-dotenv`. The Azure IoT SDK allows for persitent connections with each device, that defaults to MQTT protocol. When `create_connection_from_string()` is called, three connections are authenticated with a symmetric key from the three device endpoints which are held in the environment variables. The SDK then generates an SAS token for each device to open the connections. While these connections are open, built in functionality from the SDK allows for the created sensor data objects to be put in an expected message format to be published at each endpoint. If there is a disruption in the connection, a graceful exit is complete through calling `shutdown`.
+This object is sent in an expected format through the use of Azure IoT SDK with the use of Python libraries `azure-iot-device` and `python-dotenv`. The Azure IoT SDK allows for persitent connections with each device, that defaults to MQTT protocol. When `create_from_connection_string()` is called, three connections are authenticated with a symmetric key from the three device endpoints which are held in the environment variables. The SDK then generates an SAS token for each device to open the connections. While these connections are open, built in functionality from the SDK allows for the created sensor data objects to be put in an expected message format to be published at each endpoint. If there is a disruption in the connection, a graceful exit is complete through calling `shutdown`.
 
 ### Prerequisites
 
@@ -94,7 +94,7 @@ These steps are to create and connect the devices only, the rest of the system i
 | Auto-generate keys | Enabled |
 | Connect device to IoT Hub | Enabled |
 
-4. Access the primary access key for each device and assign them in the appropriate environmental variables
+4. Access the primary connection string for each device and assign them in the appropriate environmental variables
 
 | Environment Variable | Value |
 | --- | --- |
@@ -110,7 +110,7 @@ When you want to start generating data, ensure that you are in the virtual envir
 
 
 ``` 
-source .venv/bin/active
+source .venv/bin/activate
 python sensor_simulator.py 
 ```
 
@@ -138,7 +138,7 @@ This dictionary is serialized into a json and then sent with the use of the Azur
 ### Key functions
 
 - `load_dotenv()`: load environmental variables
--  `create_connection_from_strings()`: establish connection to each of the devices using the connection strings
+-  `create_from_connection_strings()`: establish connection to each of the devices using the connection strings
 - `connect()`: establish an MQTT connection to the IoT Hub
 - `create_reading()`: generate a Python dictionary for a device including device info and generated data
 - `json.dumps()`: serializes the python dictionary
@@ -178,6 +178,6 @@ While I was luckily not encumbered by any errors there are a few places to doubl
 - Ensure Primary connection string is used and not the key variable
 
 
-## AI Use
+## AI Disclosure
 
-ChatGPT was used to create the python code used by this device simulator and for querying any troubleshooting.
+ChatGPT was used to create the python code used by this device simulator and for querying setup.

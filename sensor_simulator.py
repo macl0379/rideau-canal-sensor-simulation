@@ -9,11 +9,20 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Use to ensure functionality of dashboard is tested
+# Location, device ID, environment variable, ice range, surface range.
+# DEVICES = [
+#     ("dows-lake", "dows-lake-device", "DOWS_LAKE_CONNECTION_STRING", (32, 36), (-6, -3)),
+#     ("fifth-avenue", "fifth-avenue-device", "FIFTH_AVENUE_CONNECTION_STRING", (26, 29), (-1.5, -0.5)),
+#     ("nac", "nac-device", "NAC_CONNECTION_STRING", (20, 24), (0, 2)),
+# ]
+
+# Use to ensure refresh functionality is properly tested
 # Location, device ID, environment variable, ice range, surface range.
 DEVICES = [
-    ("dows-lake", "dows-lake-device", "DOWS_LAKE_CONNECTION_STRING", (32, 36), (-6, -3)),
-    ("fifth-avenue", "fifth-avenue-device", "FIFTH_AVENUE_CONNECTION_STRING", (26, 29), (-1.5, -0.5)),
-    ("nac", "nac-device", "NAC_CONNECTION_STRING", (20, 24), (0, 2)),
+    ("dows-lake", "dows-lake-device", "DOWS_LAKE_CONNECTION_STRING", (20, 35), (-15, -3)),
+    ("fifth-avenue", "fifth-avenue-device", "FIFTH_AVENUE_CONNECTION_STRING", (24, 35), (-15, -0.5)),
+    ("nac", "nac-device", "NAC_CONNECTION_STRING", (20, 34), (-12, 2)),
 ]
 
 
